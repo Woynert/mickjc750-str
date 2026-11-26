@@ -175,7 +175,7 @@ int strbuf_assign(strbuf_t* buf, strview_t str) {
         int err = strbuf__grow_to_fit(buf, required_size);
         if (err) { strbuf_empty(buf); return -1; }
     }
-    memmove(buf->cstr, str.data, (size_t)str.size);
+    if (str.data) { memmove(buf->cstr, str.data, (size_t)str.size); }
     buf->size = str.size;
     buf->cstr[buf->size] = 0;
     return 0;
